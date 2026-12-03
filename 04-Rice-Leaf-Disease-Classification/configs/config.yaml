@@ -1,0 +1,29 @@
+project:
+  seed: 0
+  num_classes: 4
+  class_names:
+    - Bacterial Leaf Blight
+    - Healthy Rice Leaf
+    - Leaf Blast
+    - Sheath Blight
+
+data:
+  root: data/raw/Rice_Leaf_AUG
+  image_size: 224
+  train_fraction: 0.70
+  validation_fraction: 0.15
+  test_fraction: 0.15
+  train_batch_size: 64
+  eval_batch_size: 128
+  num_workers: 0
+
+training:
+  epochs: 10
+  learning_rate: 0.001
+  weight_decay: 0.0
+  model: inc_vggn
+  device: auto
+
+artifacts:
+  model_dir: models
+  report_dir: reports
