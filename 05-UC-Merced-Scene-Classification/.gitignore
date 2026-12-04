@@ -1,0 +1,16 @@
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+data/
+models/
+reports/
+*.pt
+*.pth
+*.csv
+
+.vscode/

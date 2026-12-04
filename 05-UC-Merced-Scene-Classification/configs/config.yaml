@@ -1,0 +1,17 @@
+paths:
+  data: data/raw/UCMerced_LandUse/Images
+  models: models
+  reports: reports/results
+
+data:
+  image_size: 299
+  train_fraction: 0.8
+  train_batch_size: 32
+  eval_batch_size: 128
+  num_workers: 0
+
+model:
+  num_classes: 21
+
+runtime:
+  seed: 0
