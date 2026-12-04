@@ -1,0 +1,54 @@
+project:
+  name: vehicle-detection-improved-faster-rcnn
+  seed: 42
+  device: auto
+
+paths:
+  data_root: data/LSVH
+  train_list: train.txt
+  test_list: test.txt
+  model_dir: models
+  best_model: models/best_vehicle_detector.pt
+  report_dir: reports
+  figure_dir: figs
+
+data:
+  train_pool_percent: 20
+  validation_percent: 10
+  test_percent: 20
+  max_targets_exclusive: 5
+  train_batch_size: 8
+  evaluation_batch_size: 8
+  num_workers: 0
+
+model:
+  num_classes: 2
+  backbone_weights: DEFAULT
+  backbone_out_channels: 512
+  feature_stride: 16
+  roi_side: 14
+  min_size: 270
+  max_size: 480
+  box_batch_size_per_image: 128
+  box_score_thresh: 0.001
+  anchor_sizes: [128, 256, 512]
+  anchor_aspect_ratios: [0.5, 1.0, 2.0]
+  rpn_fg_iou_thresh: 0.7
+  rpn_bg_iou_thresh: 0.3
+  rpn_batch_size_per_image: 256
+  rpn_positive_fraction: 0.5
+  rpn_pre_nms_top_n_train: 1000
+  rpn_pre_nms_top_n_test: 600
+  rpn_post_nms_top_n_train: 200
+  rpn_post_nms_top_n_test: 150
+  rpn_nms_thresh: 0.3
+  rpn_score_thresh: 0.001
+
+training:
+  epochs: 5
+  learning_rate: 0.0001
+  weight_decay: 0.0005
+
+evaluation:
+  iou_threshold: 0.5
+  prediction_score_threshold: 0.5
