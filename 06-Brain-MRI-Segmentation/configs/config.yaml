@@ -1,0 +1,28 @@
+runtime:
+  seed: 0
+
+paths:
+  data_dir: data/IBSR_nifti_stripped
+  model_dir: models
+  report_dir: reports
+
+data:
+  patch_size: 128
+  target_dims: [256, 256]
+  slice_start: 10
+  slice_stride: 3
+  num_slices_to_extract: 48
+  validation_patients: 4
+
+model:
+  in_channels: 1
+  num_classes: 4
+
+training:
+  batch_size: 1
+  learning_rate: 0.0001
+  epochs: 10
+
+evaluation:
+  batch_size: 32
+  checkpoint: mnet_epoch_10.pt
