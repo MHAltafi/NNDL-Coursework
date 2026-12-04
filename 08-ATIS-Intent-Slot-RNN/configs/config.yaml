@@ -1,0 +1,25 @@
+project:
+  name: atis_intent_slot_rnn
+  seed: 0
+  device: auto
+data:
+  train: data/atis.train.csv
+  validation: data/atis.dev.csv
+  test: data/atis.test.csv
+  batch_size: 32
+  num_workers: 0
+model:
+  type: joint_bilstm
+  embedding_dim: 128
+  hidden_dim: 128
+  dropout: 0.0
+training:
+  epochs: 10
+  learning_rate: 0.001
+  weight_decay: 0.0
+  gradient_clip: 5.0
+outputs:
+  model_dir: models
+  report_dir: reports
+  figure_dir: figs
+  checkpoint: models/best_joint_bilstm.pt
