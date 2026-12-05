@@ -1,0 +1,47 @@
+project:
+  seed: 42
+  device: auto
+  output_dir: .
+
+data:
+  root: data
+  dataset: FashionMNIST
+  image_size: 28
+  channels: 1
+  num_classes: 10
+  gan_samples_per_class: 500
+  classifier_samples_per_class: 500
+  train_size: 3500
+  test_size: 1500
+  batch_size: 64
+  num_workers: 0
+  download: true
+
+gan:
+  z_dim: 100
+  generator_embedding_dim: 100
+  discriminator_embedding_dim: 100
+  lr_generator: 0.0002
+  lr_discriminator: 0.0004
+  beta1: 0.0
+  beta2: 0.9
+  n_critic: 5
+  lambda_gp: 10.0
+  lambda_drift: 0.001
+  lambda_embedding_l2: 0.001
+  run_steps: 4000
+  log_every: 100
+  save_steps: [0, 1000, 2000, 3000, 4000]
+  fixed_per_class: 8
+  checkpoint: models/gan_checkpoint.pt
+
+classifier:
+  epochs: 15
+  learning_rate: 0.001
+  baseline_checkpoint: models/classifier_baseline.pt
+  augmented_checkpoint: models/classifier_augmented.pt
+  synthetic_samples_per_class: 1400
+
+outputs:
+  figures_dir: figs
+  reports_dir: reports
