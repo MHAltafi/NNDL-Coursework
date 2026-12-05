@@ -1,0 +1,47 @@
+project:
+  name: fgsm_pgd_adversarial_training
+  seed: 42
+
+paths:
+  data_dir: data
+  models_dir: models
+  reports_dir: reports
+  figs_dir: figs
+
+data:
+  name: CIFAR10
+  num_classes: 10
+  image_size: 32
+  batch_size: 128
+  num_workers: 0
+  pin_memory: true
+
+training:
+  device: auto
+  learning_rate: 0.001
+  standard_epochs: 20
+  adversarial_epochs: 10
+  weight_decay: 0.0
+  save_best_only: true
+
+attacks:
+  epsilons: [0.0, 0.01, 0.05, 0.1]
+  adversarial_epsilon: 0.03
+  adversarial_alpha: 0.008
+  adversarial_steps: 7
+  validation_epsilon: 0.05
+  validation_alpha: 0.01
+  validation_steps: 5
+  pgd_multiplier: 2.5
+
+models:
+  simple_cnn:
+    enabled: true
+    pretrained: false
+    standard_checkpoint: simple_cnn_standard.pt
+    adversarial_checkpoint: simple_cnn_adversarial.pt
+  resnet18:
+    enabled: true
+    pretrained: true
+    standard_checkpoint: resnet18_standard.pt
+    adversarial_checkpoint: resnet18_adversarial.pt
