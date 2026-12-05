@@ -1,0 +1,39 @@
+project:
+  name: vae-vamp-prior
+  seed: 0
+
+paths:
+  data_dir: data
+  mnist_dir: data/MNIST
+  models_dir: models
+  reports_dir: reports
+  figures_dir: figs
+
+data:
+  batch_size: 256
+  num_workers: 0
+  download: true
+
+training:
+  epochs: 50
+  device: auto
+
+models:
+  simple_vae:
+    architecture:
+      input_dim: 784
+      hidden_dim: 400
+      latent_dim: 2
+    optimizer:
+      learning_rate: 0.01
+  vamp_prior_vae:
+    architecture:
+      input_dim: 784
+      hidden_dim: 400
+      latent_dim: 2
+      num_pseudo_inputs: 500
+    optimizer:
+      learning_rate: 0.001
+
+evaluation:
+  likelihood_samples: 100
